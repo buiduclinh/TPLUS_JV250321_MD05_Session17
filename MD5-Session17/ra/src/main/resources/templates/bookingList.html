@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách đặt vé</title>
+</head>
+<body>
+<h1>Danh sách đặt vé</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên khách</th>
+        <th>SĐT</th>
+        <th>Số lượng</th>
+        <th>Tổng tiền</th>
+        <th>Lịch trình</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+    <tr th:each="b : ${bookings}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.customerName}"></td>
+        <td th:text="${b.phoneNumber}"></td>
+        <td th:text="${b.quantity}"></td>
+        <td th:text="${b.totalPrice}"></td>
+        <td>
+            <span th:text="${b.schedule.bus.busName}"></span>
+            (<span th:text="${b.schedule.startPoint}"></span> - <span th:text="${b.schedule.endPoint}"></span>)
+        </td>
+        <td th:text="${b.status}"></td>
+        <td>
+            <form th:action="@{'/bookings/confirm/' + ${b.id}}" method="post" style="display:inline;">
+                <button type="submit">Xác nhận</button>
+            </form>
+            <form th:action="@{'/bookings/cancel/' + ${b.id}}" method="post" style="display:inline;">
+                <button type="submit">Hủy</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<a href="/schedules/list">Quay lại lịch trình</a>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách Lịch trình</title>
+</head>
+<body>
+<h1>Danh sách Lịch trình</h1>
+<a href="/schedules/add">+ Thêm mới</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Bus</th>
+        <th>Điểm đi</th>
+        <th>Thời gian đi</th>
+        <th>Điểm đến</th>
+        <th>Thời gian đến</th>
+        <th>Giá vé</th>
+        <th>Ghế trống</th>
+        <th>Ảnh</th>
+        <th>Hành động</th>
+    </tr>
+    <tr th:each="s : ${schedules}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.bus.busName}"></td>
+        <td th:text="${s.departure}"></td>
+        <td th:text="${s.departureTime}"></td>
+        <td th:text="${s.arrival}"></td>
+        <td th:text="${s.arrivalTime}"></td>
+        <td th:text="${s.price}"></td>
+        <td th:text="${s.availableSeat}"></td>
+        <td><img th:src="${s.image}" width="100"/></td>
+        <td>
+            <a th:href="@{'/schedules/delete/' + ${s.id}}">Xóa</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

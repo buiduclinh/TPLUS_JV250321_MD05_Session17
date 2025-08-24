@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Đặt vé</title>
+</head>
+<body>
+<h1>Đặt vé xe</h1>
+
+<form th:action="@{/bookings/create}" method="post">
+    <input type="hidden" name="scheduleId" th:value="${schedule.id}"/>
+
+    <label>Khách hàng:</label>
+    <input type="text" name="customerName" required/><br/>
+
+    <label>Số điện thoại:</label>
+    <input type="text" name="phoneNumber" required/><br/>
+
+    <label>Số lượng vé:</label>
+    <input type="number" name="quantity" min="1" required/><br/>
+
+    <button type="submit">Đặt vé</button>
+</form>
+
+<p th:if="${error}" style="color:red;" th:text="${error}"></p>
+<a href="/schedules/list">Quay lại lịch trình</a>
+</body>
+</html>

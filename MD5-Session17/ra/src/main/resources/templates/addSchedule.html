@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm Lịch trình</title>
+</head>
+<body>
+<h1>Thêm Lịch trình</h1>
+<form th:action="@{/schedules/add}" th:object="${schedule}" method="post" enctype="multipart/form-data">
+    <label>Chọn xe Bus:</label>
+    <select th:field="*{bus}">
+        <option th:each="b : ${buses}" th:value="${b.id}" th:text="${b.busName}"></option>
+    </select><br/>
+
+    <label>Điểm đi:</label>
+    <input type="text" th:field="*{departure}"/><br/>
+
+    <label>Thời gian đi:</label>
+    <input type="datetime-local" th:field="*{departureTime}"/><br/>
+
+    <label>Điểm đến:</label>
+    <input type="text" th:field="*{arrival}"/><br/>
+
+    <label>Thời gian đến:</label>
+    <input type="datetime-local" th:field="*{arrivalTime}"/><br/>
+
+    <label>Ảnh minh họa:</label>
+    <input type="file" name="file"/><br/>
+
+    <button type="submit">Lưu</button>
+</form>
+</body>
+</html>
